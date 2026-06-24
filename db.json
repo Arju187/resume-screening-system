@@ -1,0 +1,11 @@
+{
+    "candidate_id" : 1,
+    "skills" : [
+        "JavaScript",
+        "React",
+        "python",
+        "MySQL",
+        "MongoDB",
+        "fastapi"
+    ]
+}

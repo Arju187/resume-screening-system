@@ -1,0 +1,75 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif, Times New Roman;
+}
+
+h1{
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.card{
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.card-header{
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+    background-color: #0d6efd;
+    border-radius: 12px 12px 0 0 !important;
+}
+.form-control{
+    border-radius: 12px;
+}
+.btn{
+    border-radius: 12px;
+    min-width: 150px;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+}
+table th{
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+}
+table td{
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+table tr:hover {
+    background-color: #f8f9fa;
+}
+
+#searchResults,
+#recommendResults,
+#candidateResults,
+#jobList{
+    margin-top: 20px;
+}
+.search-card{
+    background: white;
+    border-left: 5px solid #0d6efd;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+@media(max-width:768px){
+    h1{font-size: 24px;}
+    .btn{
+        width: 100%;
+        margin-top: 5px;
+    }
+    .card-body{
+        padding: 15px;
+    }
+    table{
+        font-size: 14px;
+    }
+}
