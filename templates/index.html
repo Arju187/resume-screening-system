@@ -7,53 +7,66 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+    <header><h1>AI Resume Screening System</h1></header>
     <div class="container">
-        <h1>AI Resume Screening System</h1>
+        <div class="card">
+            <h2>Dashboard</h2>
+            <button onclick="loadDashboard()">Refresh Dashboard</button>
+            <div id="dashboard"></div>
+        </div>
+        <div class="card">
+            <h2>Add Candidate</h2>
+            <form id="candidateForm">
+                <input type="text" name="name" placeholder="Candidate Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="phone" placeholder="Phone Number" required>
+                <input type="text" name="education" placeholder="Education" required>
+                <input type="number" name="experience" placeholder="Experience" required>
+                <button type="submit">Add Candidate</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>Add Job</h2>
+            <form id="jobForm">
+                <input type="text" name="job_title" placeholder="Job Title" required>
+                <input type="text" name="company" placeholder="Company" required>
+                <input type="text" name="required_skills" placeholder="Python, SQL, FastAPI" required>
+                <input type="number" name="required_experience" placeholder="Experience" required>
+                <button type="submit">Add Job</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>Upload Resume</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="number" name="candidate_id" placeholder="Candidate ID" required>
+                <input type="file" name="resume" accept=".pdf" required>
+                <button type="submit">Upload Resume</button>
+            </form>
+            <div id="uploadResult"></div>
+        </div>
+       <div class="card">
+            <h2>Search Candidate</h2>
+            <input type="text" id="skill" placeholder="Enter Skill">
+            <button onclick="searchSkill()">Search</button>
+            <div id="searchResult"></div>
+        </div>
+        <div class="card">
+            <h2>Job Recommendation</h2>
+            <input type="number" id="recommendId" placeholder="Candidate ID">
+            <button onclick="recommendJob()">Recommend</button>
+            <div id="recommendation"></div>
+        </div>
+        <div class="card">
+            <h2>Candidate List</h2>
+            <button onclick="loadCandidates()">Refresh</button>
+            <div id="candidateList"></div>
+        </div>
+        <div class="card">
+            <h2>Job List</h2>
+            <button onclick="loadJobs()">Refresh</button>
+            <div id="jobList"></div>
+        </div>
     </div>
-    <div class="card">
-        <h2>Dashboard</h2>
-        <button onclick="loadDashboard()">Refresh Dashboard</button>
-        <div id="dashboard"></div>
-    </div>
-    <div class="card">
-        <h2>Add Candidate</h2>
-        <form id="addCandidateForm">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required><br><br>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required><br><br>
-            <label for="phone">Phone:</label>
-            <input type="text" id="phone" name="phone" required><br><br>
-            <label for="experience">Experience (years):</label>
-            <input type="number" id="experience" name="experience" required><br><br>
-            <label for="education">Education:</label>
-            <input type="text" id="education" name="education" required><br><br>
-            <button type="submit">Add Candidate</button>
-        </form>
-    </div>
-    <div class="card">
-        <h2>Upload Resume</h2>
-        <form id="uploadResumeForm" enctype="multipart/form-data">
-            <label for="candidate_id">Candidate ID:</label>
-            <input type="number" id="candidate_id" name="candidate_id" required><br><br>
-            <label for="resume">Resume (PDF):</label>
-            <input type="file" id="resume" name="resume" accept=".pdf" required><br><br>
-            <button type="submit">Upload Resume</button>
-        </form>
-    </div>
-    <div class="card">
-        <h2>Search Candidate by Skills</h2>
-        <input type="text" id="searchSkills" placeholder="Python">
-        <button onclick="searchSkill()">Search </button>
-        <div id="searchResults"></div>
-    </div>
-    <div class = "card">
-        <h2>Recommendations</h2>
-        <input type="number" id="jobId" placeholder="Job ID">
-        <button onclick="recommend()">Get Recommendations</button>
-        <div id="recommendations"></div>
-    </div>
-
     <script src="/static/script.js"></script>
 </body>
 </html>
