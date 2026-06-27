@@ -47,9 +47,6 @@ dist/
 # MongoDB Dumps
 dump/
 
-# MySQL Dumps
-*.sql
-
 # Temporary Files
 temp/
 tmp/

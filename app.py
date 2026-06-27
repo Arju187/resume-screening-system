@@ -9,17 +9,10 @@ from resume_parser import parse_resume
 import os
 import shutil
 import uvicorn
-app = FastAPI(
-    title="AI Resume Screening System"
-)
-app.mount(
-    "/static",
-    StaticFiles(directory="static"),
-    name="static"
-)
-templates = Jinja2Templates(
-    directory="templates"
-)
+app = FastAPI(title="AI Resume Screening System")
+app.mount("/static",StaticFiles(directory="static"),name="static")
+app.mount("/uploads",StaticFiles(directory="uploads"),name="uploads")
+templates = Jinja2Templates(directory="templates")
 UPLOAD_FOLDER = "uploads"
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
@@ -73,16 +66,7 @@ def add_candidate(
             detail="Name is required"
         )
     with engine.begin() as conn:
-        existing = conn.execute(
-            text("""
-                SELECT id
-                FROM candidates
-                WHERE email=:email
-            """),
-            {
-                "email": email
-            }
-        ).fetchone()
+        existing = conn.execute(text("""SELECT id FROM candidates WHERE email=:email"""),{"email": email}).fetchone()
         if existing:
             raise HTTPException(
                 status_code=400,
@@ -97,9 +81,7 @@ def add_candidate(
 @app.get("/candidates")
 def get_candidates():
     with engine.connect() as conn:
-        result = conn.execute(
-            text("""SELECT * FROM candidates ORDER BY id DESC""")
-        )
+        result = conn.execute(text("""SELECT * FROM candidates ORDER BY id DESC"""))
         candidates = []
         for row in result:
             candidates.append(
@@ -256,58 +238,6 @@ def search_candidate(skill: str):
                 data["skills"] = item["skills"]
                 candidates.append(data)
     return candidates
-@app.get("/recommend/{candidate_id}")
-def recommend(candidate_id: int):
-    resume = skills_collection.find_one({"candidate_id": candidate_id})
-    if resume is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Resume not uploaded"
-        )
-    candidate_skills = [
-        skill.lower()
-        for skill in resume["skills"]
-    ]
-    recommendations = []
-    with engine.connect() as conn:
-        jobs = conn.execute(text("SELECT * FROM jobs")).fetchall()
-        for job in jobs:
-            job = dict(job._mapping)
-            required = [
-                skill.strip().lower()
-                for skill in job["required_skills"].split(",")
-            ]
-            matched = list(
-                set(candidate_skills) &
-                set(required)
-            )
-            score = 0
-            if len(required) > 0:
-                score = round(len(matched) / len(required) * 100)
-            if score >= 80:
-                priority = "High"
-            elif score >= 50:
-                priority = "Medium"
-            else:
-                priority = "Low"
-            missing = []
-            for skill in required:
-                if skill not in matched:
-                    missing.append(skill)
-            recommendations.append({
-                "job_title": job["job_title"],
-                "company": job["company"],
-                "required_skills": required,
-                "matched_skills": matched,
-                "missing_skills": missing,
-                "match_score": score,
-                "priority": priority
-            })
-    recommendations.sort(
-        key=lambda x: x["match_score"],
-        reverse=True
-    )
-    return recommendations
 if __name__ == "__main__":
     uvicorn.run(
         "app:app",

@@ -63,15 +63,28 @@ async function loadCandidates(){
     <th>Name</th>
     <th>Email</th>
     <th>Experience</th>
+    <th>Resume</th>
     </tr>
     `;
     data.forEach(candidate=>{
-        html+=`
+        let resumeButton = "No Resume";
+        if(candidate.resume_file){
+            resumeButton = `
+                <a
+                    href="http://127.0.0.1:8000/uploads/${encodeURIComponent(candidate.resume_file)}"
+                    target="_blank"
+                    class="resume-btn">
+                    View Resume
+                </a>
+                `;
+        }
+        html += `
         <tr>
         <td>${candidate.id}</td>
         <td>${candidate.name}</td>
         <td>${candidate.email}</td>
         <td>${candidate.experience}</td>
+        <td>${resumeButton}</td>
         </tr>
         `;
     });
@@ -121,26 +134,6 @@ async function searchSkill(){
         });
     }
     document.getElementById("searchResult").innerHTML=html;
-}
-async function recommendJob(){
-    const id=document.getElementById("recommendId").value;
-    const response=await fetch(`${BASE_URL}/recommend/${id}`);
-    const data=await response.json();
-    let html="";
-    data.forEach(job=>{
-        html+=`
-        <div class="result">
-        <h3>${job.job_title}</h3>
-        <p><b>Company :</b> ${job.company}</p>
-        <p><b>Score :</b> ${job.match_score}%</p>
-        <p><b>Priority :</b> ${job.priority}</p>
-        <p><b>Matched Skills :</b> ${job.matched_skills.join(", ")}</p>
-        <p><b>Missing Skills :</b> ${job.missing_skills.join(", ")}</p>
-        </div>
-        <hr>
-        `;
-    });
-    document.getElementById("recommendation").innerHTML=html;
 }
 loadDashboard();
 loadCandidates();

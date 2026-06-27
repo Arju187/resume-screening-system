@@ -129,3 +129,13 @@ hr{
         width:100%;
     }
 }
+.resume-btn{
+    background:#28a745;
+    color:white;
+    padding:8px 12px;
+    text-decoration:none;
+    border-radius:5px;
+}
+.resume-btn:hover{
+    background:#218838;
+}
