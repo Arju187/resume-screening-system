@@ -1,52 +1,27 @@
 # Python
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-
-# Virtual Environment
+.venv/
 venv/
 env/
-.venv/
 
-# VS Code
+# Environment secrets
+.env
+.env.example
+
+# Database
+backend/ats_system.db
+*.db
+
+# Uploaded files (keep folder structure, not contents)
+backend/uploads/resumes/*
+backend/uploads/profile_pictures/*
+!backend/uploads/resumes/.gitkeep
+!backend/uploads/profile_pictures/.gitkeep
+
+# OS / editor
+.DS_Store
 .vscode/
-
-# PyCharm
 .idea/
 
-# Environment Variables
-.env
 
-# Database Files
-*.db
-*.sqlite3
-
-# Logs
-*.log
-
-# OS Files
-.DS_Store
-Thumbs.db
-
-# Uploads
-uploads/
-
-# Python Build Files
-build/
-dist/
-*.egg-info/
-
-# Testing
-.pytest_cache/
-.coverage
-
-# Jupyter
-.ipynb_checkpoints/
-
-# MongoDB Dumps
-dump/
-
-# Temporary Files
-temp/
-tmp/
